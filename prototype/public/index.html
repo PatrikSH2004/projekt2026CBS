@@ -1,13 +1,157 @@
-<html>
-
+<!DOCTYPE html>
+<html lang="en">
 <head>
-  <title>Express</title>
-  <link rel="stylesheet" href="/stylesheets/style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Surgical Outcomes Explorer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300&family=Sora:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/stylesheets/style.css">
 </head>
-
 <body>
-  <h1>Express</h1>
-  <p>Welcome to Express</p>
-</body>
 
+<header>
+    <div class="logo">Surgical Outcomes <span>/</span> Explorer</div>
+    <div class="header-tag">Clinical Decision Support</div>
+</header>
+
+<div class="layout">
+
+    <!-- ── Sidebar ── -->
+    <aside class="sidebar">
+        <div class="sidebar-title">Search parameters</div>
+
+        <!-- Mode toggle -->
+        <div class="mode-toggle">
+            <button class="mode-btn active" id="btn-booking"         onclick="setMode('booking')">Booking name</button>
+            <button class="mode-btn"         id="btn-class"           onclick="setMode('classification')">Classification</button>
+        </div>
+
+        <!-- Specialty (optional) -->
+        <div class="field">
+            <div class="field-label">Specialty <span class="badge">Optional</span></div>
+            <select id="filter-specialty" onchange="onSpecialtyChange()">
+                <option value="">All specialties</option>
+            </select>
+        </div>
+
+        <!-- Booking name search -->
+        <div class="field" id="field-booking">
+            <div class="field-label">Booking name <span class="badge req">Required</span></div>
+            <div class="search-wrap">
+                <input type="text" id="input-booking" placeholder="Search procedure..."
+                       autocomplete="off"
+                       oninput="onBookingInput()"
+                       onkeydown="onBookingKey(event)"
+                       onfocus="showBookingList()" />
+                <div class="autocomplete-list" id="list-booking"></div>
+            </div>
+        </div>
+
+        <!-- Classification search -->
+        <div class="field" id="field-classification" style="display:none">
+            <div class="field-label">Classification <span class="badge req">Required</span></div>
+            <div class="search-wrap">
+                <input type="text" id="input-classification" placeholder="Search classification..."
+                       autocomplete="off"
+                       oninput="onClassInput()"
+                       onkeydown="onClassKey(event)"
+                       onfocus="showClassList()" />
+                <div class="autocomplete-list" id="list-class"></div>
+            </div>
+        </div>
+
+        <div class="validation-msg" id="val-msg">
+            Please select a booking name or classification before searching.
+        </div>
+
+        <hr class="divider">
+        <div class="divider-label">Optional filters</div>
+
+        <div class="field">
+            <div class="field-label">Hospital</div>
+            <select id="filter-hospital">
+                <option value="">All hospitals</option>
+            </select>
+        </div>
+
+        <div class="field">
+            <div class="field-label">Anesthesia type</div>
+            <select id="filter-anesthesia">
+                <option value="">All types</option>
+            </select>
+        </div>
+
+        <div class="field">
+            <div class="field-label">Gender</div>
+            <select id="filter-sex">
+                <option value="">All genders</option>
+                <option value="F">Female</option>
+                <option value="M">Male</option>
+                <option value="All_Sex">All</option>
+            </select>
+        </div>
+
+        <div class="field">
+            <div class="field-label">Age group</div>
+            <select id="filter-age">
+                <option value="">All age groups</option>
+            </select>
+        </div>
+
+        <div class="field">
+            <div class="field-label">ASA class</div>
+            <select id="filter-asa">
+                <option value="">All ASA classes</option>
+            </select>
+        </div>
+
+        <button class="search-btn" onclick="doSearch()">Search</button>
+        <div class="validation-msg" id="val-msg-2">
+            Please select a booking name or classification before searching.
+        </div>
+    </aside>
+
+    <!-- ── Main content ── -->
+    <main class="main" id="main">
+        <div class="empty-state">
+            <div class="empty-icon">
+                <svg width="24" height="24" fill="none" viewBox="0 0 24 24">
+                    <circle cx="11" cy="11" r="7" stroke="#9a9890" stroke-width="1.5"/>
+                    <path d="M17 17l3.5 3.5" stroke="#9a9890" stroke-width="1.5" stroke-linecap="round"/>
+                    <path d="M11 8v3M11 14h.01" stroke="#9a9890" stroke-width="1.5" stroke-linecap="round"/>
+                </svg>
+            </div>
+            <h2>No search performed yet</h2>
+            <p>Select a booking name or classification, apply any optional filters, and press Search to view surgical outcome data.</p>
+        </div>
+    </main>
+
+</div>
+
+<!-- JS modules — loaded as ES modules -->
+<script type="module">
+    import { initFilters, onSpecialtyChange }                          from '/javascripts/filters.js';
+    import { onBookingInput, onBookingKey, showBookingList,
+             onClassInput, onClassKey, showClassList,
+             initAutocompleteClickaway }                               from '/javascripts/autocomplete.js';
+    import { setMode, doSearch }                                       from '/javascripts/search.js';
+
+    // Expose functions used by inline onclick attributes in the HTML.
+    window.setMode          = setMode;
+    window.doSearch         = doSearch;
+    window.onSpecialtyChange= onSpecialtyChange;
+    window.onBookingInput   = onBookingInput;
+    window.onBookingKey     = onBookingKey;
+    window.showBookingList  = showBookingList;
+    window.onClassInput     = onClassInput;
+    window.onClassKey       = onClassKey;
+    window.showClassList    = showClassList;
+
+    // Initialise on load.
+    initFilters();
+    initAutocompleteClickaway();
+</script>
+
+</body>
 </html>

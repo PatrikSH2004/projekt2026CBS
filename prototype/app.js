@@ -7,13 +7,9 @@ import logger from 'morgan';
 import { fileURLToPath } from 'url';
 import { dirname } from 'path';
 
-
-// Lidt testværk til at se om det virker
-import sql from './backend/db.js';
-
-
 import indexRouter from './routes/index.js';
 import usersRouter from './routes/users.js';
+import searchRoute from './routes/search.js';
 
 
 const __filename = fileURLToPath(import.meta.url);
@@ -30,15 +26,6 @@ app.use(express.static(path.join(__dirname, 'public')));
 
 app.use('/', indexRouter);
 app.use('/users', usersRouter);
-
-
-// Example: Get all users from a table
-async function main() {
-  const result = await sql`SELECT * FROM surgery_groups`;
-  // ...rest of your code
-  console.log(result);
-}
-main();
-
+app.use('/api/search', searchRoute);
 
 export default app;
