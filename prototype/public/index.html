@@ -7,6 +7,8 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300&family=Sora:wght@300;400;500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="/stylesheets/style.css">
+    <!-- Chart.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
 </head>
 <body>
 
@@ -23,8 +25,8 @@
 
         <!-- Mode toggle -->
         <div class="mode-toggle">
-            <button class="mode-btn active" id="btn-booking"         onclick="setMode('booking')">Booking name</button>
-            <button class="mode-btn"         id="btn-class"           onclick="setMode('classification')">Classification</button>
+            <button class="mode-btn active" id="btn-booking"  onclick="setMode('booking')">Booking name</button>
+            <button class="mode-btn"         id="btn-class"   onclick="setMode('classification')">Classification</button>
         </div>
 
         <!-- Specialty (optional) -->
@@ -129,26 +131,24 @@
 
 </div>
 
-<!-- JS modules — loaded as ES modules -->
+<!-- JS modules -->
 <script type="module">
-    import { initFilters, onSpecialtyChange }                          from '/javascripts/filters.js';
+    import { initFilters, onSpecialtyChange }                     from '/javascripts/filters.js';
     import { onBookingInput, onBookingKey, showBookingList,
              onClassInput, onClassKey, showClassList,
-             initAutocompleteClickaway }                               from '/javascripts/autocomplete.js';
-    import { setMode, doSearch }                                       from '/javascripts/search.js';
+             initAutocompleteClickaway }                          from '/javascripts/autocomplete.js';
+    import { setMode, doSearch }                                  from '/javascripts/search.js';
 
-    // Expose functions used by inline onclick attributes in the HTML.
-    window.setMode          = setMode;
-    window.doSearch         = doSearch;
-    window.onSpecialtyChange= onSpecialtyChange;
-    window.onBookingInput   = onBookingInput;
-    window.onBookingKey     = onBookingKey;
-    window.showBookingList  = showBookingList;
-    window.onClassInput     = onClassInput;
-    window.onClassKey       = onClassKey;
-    window.showClassList    = showClassList;
+    window.setMode           = setMode;
+    window.doSearch          = doSearch;
+    window.onSpecialtyChange = onSpecialtyChange;
+    window.onBookingInput    = onBookingInput;
+    window.onBookingKey      = onBookingKey;
+    window.showBookingList   = showBookingList;
+    window.onClassInput      = onClassInput;
+    window.onClassKey        = onClassKey;
+    window.showClassList     = showClassList;
 
-    // Initialise on load.
     initFilters();
     initAutocompleteClickaway();
 </script>

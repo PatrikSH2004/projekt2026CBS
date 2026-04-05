@@ -35,6 +35,21 @@ export function setMode(m) {
     hideValidation();
 }
 
+// Build a stable, deterministic key from all active filter values.
+// Must match the logic in route.comments.js on the backend.
+export function buildSearchKey(filters) {
+    return [
+        filters.surgery_name            || '',
+        filters.classification          || '',
+        filters.specialty               || '',
+        filters.filter_hospital         || '',
+        filters.filter_anesthesia_type  || '',
+        filters.filter_sex              || '',
+        filters.filter_age_group        || '',
+        filters.filter_asa_group        || '',
+    ].join('|');
+}
+
 // ── Main search trigger ──
 export async function doSearch() {
     const hasMain = state.mode === 'booking'
@@ -49,13 +64,14 @@ export async function doSearch() {
     hideValidation();
     showLoading();
 
-    const filters = getFilters(state.mode, state.selectedBooking, state.selectedClassification);
+    const filters   = getFilters(state.mode, state.selectedBooking, state.selectedClassification);
+    const searchKey = buildSearchKey(filters);
 
     try {
         const response = await fetch('/api/search', {
-            method: 'POST',
+            method:  'POST',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(filters),
+            body:    JSON.stringify(filters),
         });
 
         if (!response.ok) throw new Error(`Server error: ${response.status}`);
@@ -65,7 +81,7 @@ export async function doSearch() {
         if (!data || (Array.isArray(data) && data.length === 0)) {
             showNoResults();
         } else {
-            renderResults(data, filters);
+            renderResults(data, filters, searchKey);
         }
     } catch (err) {
         console.error('Search failed:', err);
