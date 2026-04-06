@@ -6,7 +6,7 @@
     <title>Surgical Outcomes — Patient View</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300&family=Sora:wght@300;400;500;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="/css/styles.css">
+    <link rel="stylesheet" href="/stylesheets/style.css">
     <style>
         /* ── Patient-view overrides ── */
         /* Header accent colour distinguishes this view from clinical */
@@ -44,8 +44,9 @@
         </svg>
         Back
     </a>
-    <div class="logo">Surgical Outcomes <span>/</span> Patient View</div>
-    <div class="view-badge">For patients</div>
+    <div class="logo">Triple-A <span>/</span> Patient View</div>
+    
+    <button id="lang-toggle" class="lang-btn" onclick="toggleLang()">EN</button>
 </header>
 
 <div class="layout">
@@ -177,6 +178,14 @@
 
     initFilters();
     initAutocompleteClickaway();
+</script>
+
+<script>
+function toggleLang() {
+  const btn = document.getElementById('lang-toggle');
+  btn.textContent = btn.textContent === 'EN' ? 'DA' : 'EN';
+  // Here you could add logic to actually change language
+}
 </script>
 
 </body>

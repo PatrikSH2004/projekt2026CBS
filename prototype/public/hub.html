@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Surgical Outcomes Explorer</title>
+    <link rel="stylesheet" href="/stylesheets/style.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300&family=Sora:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <style>
@@ -195,8 +196,9 @@
 <body>
 
 <header>
-    <div class="logo">Surgical Outcomes <span>/</span> Explorer</div>
-    <div class="header-tag">Clinical Decision Support</div>
+    <div class="logo">Triple-A</div>
+    <div class="header-tag">Decision Support</div>
+    <button id="lang-toggle" class="lang-btn" onclick="toggleLang()">EN</button>
 </header>
 
 <main class="hero">
@@ -250,7 +252,16 @@
     </div>
 </main>
 
-<footer>Surgical Outcomes Explorer &nbsp;·&nbsp; Clinical Decision Support</footer>
+<footer>Triple-A hub &nbsp;·&nbsp; Prototype</footer>
 
 </body>
+<script>
+function toggleLang() {
+  const btn = document.getElementById('lang-toggle');
+  btn.textContent = btn.textContent === 'EN' ? 'DA' : 'EN';
+  // Here you could add logic to actually change language
+
+  // Den del her ville kræve lidt mere setup ved at have translate tekster i attributter på forskud.
+}
+</script>
 </html>

@@ -1,3 +1,38 @@
+/* ── Language toggle button ── */
+.lang-btn {
+  margin-left: 18px;
+  padding: 4px 14px;
+  font-family: var(--mono);
+  font-size: 11px;
+  color: rgba(255,255,255,0.8);
+  background: rgba(26,74,107,0.12);
+  border: 1px solid rgba(255,255,255,0.18);
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s, border 0.15s;
+  outline: none;
+}
+.lang-btn:hover, .lang-btn:focus {
+  background: rgba(26,74,107,0.22);
+  color: #fff;
+  border: 1px solid rgba(255,255,255,0.32);
+}
+/* ── Back link ── */
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--mono);
+  font-size: 11px;
+  color: rgba(255,255,255,0.55);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: color 0.15s;
+}
+.back-link:hover {
+  color: rgba(255,255,255,0.9);
+}
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
 :root {
