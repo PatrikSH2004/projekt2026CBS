@@ -1,6 +1,6 @@
 import { state } from './state.js';
 import { getFilters } from './filters.js';
-import { renderPatientResults } from './render.patient.js';
+import { renderPatientResults } from './renderPatient.js';
 
 export function showValidation() {
     document.getElementById('val-msg').classList.add('show');
