@@ -17,38 +17,37 @@
         <svg width="12" height="12" fill="none" viewBox="0 0 24 24">
             <path d="M19 12H5M11 6l-6 6 6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
-        Back
+        <span data-i18n="Back">Back</span>
     </a>
-    <div class="logo">Triple-A <span>/</span> Clinical View</div>
-    <!-- <div class="header-tag">Clinical Decision Support</div> -->
-    <button id="lang-toggle" class="lang-btn" onclick="toggleLang()">EN</button>
+    <div class="logo" data-i18n="Triple-A / Clinical View">Triple-A <span>/</span> Clinical View</div>
+    <button id="lang-toggle" class="lang-btn">EN</button>
 </header>
 
 <div class="layout">
 
     <!-- ── Sidebar ── -->
     <aside class="sidebar">
-        <div class="sidebar-title">Search parameters</div>
+        <div class="sidebar-title" data-i18n="Search parameters">Search parameters</div>
 
         <!-- Mode toggle -->
         <div class="mode-toggle">
-            <button class="mode-btn active" id="btn-booking"  onclick="setMode('booking')">Booking name</button>
-            <button class="mode-btn"         id="btn-class"   onclick="setMode('classification')">Classification</button>
+            <button class="mode-btn active" id="btn-booking"  onclick="setMode('booking')" data-i18n="Booking name">Booking name</button>
+            <button class="mode-btn"         id="btn-class"   onclick="setMode('classification')" data-i18n="Classification">Classification</button>
         </div>
 
         <!-- Specialty (optional) -->
         <div class="field">
-            <div class="field-label">Specialty <span class="badge">Optional</span></div>
+            <div class="field-label"><span data-i18n="Specialty">Specialty</span> <span class="badge" data-i18n="Optional">Optional</span></div>
             <select id="filter-specialty" onchange="onSpecialtyChange()">
-                <option value="">All specialties</option>
+                <option value="" data-i18n="All specialties">All specialties</option>
             </select>
         </div>
 
         <!-- Booking name search -->
         <div class="field" id="field-booking">
-            <div class="field-label">Booking name <span class="badge req">Required</span></div>
+            <div class="field-label"><span data-i18n="Booking name">Booking name</span> <span class="badge req" data-i18n="Required">Required</span></div>
             <div class="search-wrap">
-                <input type="text" id="input-booking" placeholder="Search procedure..."
+                <input type="text" id="input-booking" data-i18n-placeholder="Search your procedure..." placeholder="Search your procedure..."
                        autocomplete="off"
                        oninput="onBookingInput()"
                        onkeydown="onBookingKey(event)"
@@ -59,9 +58,9 @@
 
         <!-- Classification search -->
         <div class="field" id="field-classification" style="display:none">
-            <div class="field-label">Classification <span class="badge req">Required</span></div>
+            <div class="field-label"><span data-i18n="Classification">Classification</span> <span class="badge req" data-i18n="Required">Required</span></div>
             <div class="search-wrap">
-                <input type="text" id="input-classification" placeholder="Search classification..."
+                <input type="text" id="input-classification" data-i18n-placeholder="Search classification..." placeholder="Search classification..."
                        autocomplete="off"
                        oninput="onClassInput()"
                        onkeydown="onClassKey(event)"
@@ -70,55 +69,51 @@
             </div>
         </div>
 
-        <div class="validation-msg" id="val-msg">
-            Please select a booking name or classification before searching.
-        </div>
+        <div class="validation-msg" id="val-msg" data-i18n="Please select a booking name or classification before searching.">Please select a booking name or classification before searching.</div>
 
         <hr class="divider">
-        <div class="divider-label">Optional filters</div>
+        <div class="divider-label" data-i18n="Optional filters">Optional filters</div>
 
         <div class="field">
-            <div class="field-label">Hospital</div>
+            <div class="field-label" data-i18n="Hospital">Hospital</div>
             <select id="filter-hospital">
-                <option value="">All hospitals</option>
+                <option value="" data-i18n="All hospitals">All hospitals</option>
             </select>
         </div>
 
         <div class="field">
-            <div class="field-label">Anesthesia type</div>
+            <div class="field-label" data-i18n="Anesthesia type">Anesthesia type</div>
             <select id="filter-anesthesia">
-                <option value="">All types</option>
+                <option value="" data-i18n="All types">All types</option>
             </select>
         </div>
 
         <div class="field">
-            <div class="field-label">Gender</div>
+            <div class="field-label" data-i18n="Gender">Gender</div>
             <select id="filter-sex">
-                <option value="">All genders</option>
-                <option value="F">Female</option>
-                <option value="M">Male</option>
-                <option value="All_Sex">All</option>
+                <option value="" data-i18n="All genders">All genders</option>
+                <option value="F" data-i18n="Female">Female</option>
+                <option value="M" data-i18n="Male">Male</option>
+                <option value="All_Sex" data-i18n="All">All</option>
             </select>
         </div>
 
         <div class="field">
-            <div class="field-label">Age group</div>
+            <div class="field-label" data-i18n="Age group">Age group</div>
             <select id="filter-age">
-                <option value="">All age groups</option>
+                <option value="" data-i18n="All age groups">All age groups</option>
             </select>
         </div>
 
         <div class="field">
-            <div class="field-label">ASA class</div>
+            <div class="field-label" data-i18n="ASA class">ASA class</div>
             <select id="filter-asa">
-                <option value="">All ASA classes</option>
+                <option value="" data-i18n="All ASA classes">All ASA classes</option>
             </select>
         </div>
 
-        <button class="search-btn" onclick="doSearch()">Search</button>
-        <div class="validation-msg" id="val-msg-2">
-            Please select a booking name or classification before searching.
-        </div>
+        <button class="search-btn" onclick="doSearch()" data-i18n="Search">Search</button>
+        <div class="validation-msg" id="val-msg-2" data-i18n="Please select a booking name or classification before searching.">Please select a booking name or classification before searching.</div>
     </aside>
 
     <!-- ── Main content ── -->
@@ -131,8 +126,8 @@
                     <path d="M11 8v3M11 14h.01" stroke="#9a9890" stroke-width="1.5" stroke-linecap="round"/>
                 </svg>
             </div>
-            <h2>No search performed yet</h2>
-            <p>Select a booking name or classification, apply any optional filters, and press Search to view surgical outcome data.</p>
+            <h2 data-i18n="No search performed yet">No search performed yet</h2>
+            <p data-i18n="Select a booking name or classification, apply any optional filters, and press Search to view surgical outcome data.">Select a booking name or classification, apply any optional filters, and press Search to view surgical outcome data.</p>
         </div>
     </main>
 
@@ -160,12 +155,10 @@
     initAutocompleteClickaway();
 </script>
 
-<script>
-function toggleLang() {
-  const btn = document.getElementById('lang-toggle');
-  btn.textContent = btn.textContent === 'EN' ? 'DA' : 'EN';
-  // Here you could add logic to actually change language
-}
+
+<script type="module">
+    import { initI18n } from '/javascripts/i18n.js';
+    initI18n();
 </script>
 
 </body>

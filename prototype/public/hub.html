@@ -195,16 +195,18 @@
 </head>
 <body>
 
+
 <header>
-    <div class="logo">Triple-A</div>
-    <div class="header-tag">Decision Support</div>
-    <button id="lang-toggle" class="lang-btn" onclick="toggleLang()">EN</button>
+    <div class="logo" data-i18n="Triple-A">Triple-A</div>
+    <div class="header-tag" data-i18n="Decision Support">Decision Support</div>
+    <button id="lang-toggle" class="lang-btn">EN</button>
 </header>
 
+
 <main class="hero">
-    <div class="hero-eyebrow">Select a view to continue</div>
-    <h1 class="hero-title">Who are you?</h1>
-    <p class="hero-sub">Choose a view tailored to your role. Clinical view is intended for medical staff, patient view for patients and their families.</p>
+    <div class="hero-eyebrow" data-i18n="Select a view to continue">Select a view to continue</div>
+    <h1 class="hero-title" data-i18n="Who are you?">Who are you?</h1>
+    <p class="hero-sub" data-i18n="Choose a view tailored to your role. Clinical view is intended for medical staff, patient view for patients and their families.">Choose a view tailored to your role. Clinical view is intended for medical staff, patient view for patients and their families.</p>
 
     <div class="cards">
 
@@ -216,12 +218,12 @@
                 </svg>
             </div>
             <div>
-                <div class="card-label">For medical staff</div>
-                <div class="card-title">Clinical view</div>
+                <div class="card-label" data-i18n="For medical staff">For medical staff</div>
+                <div class="card-title" data-i18n="Clinical view">Clinical view</div>
             </div>
-            <p class="card-desc">Full outcome data including opioid consumption, pain scores, anaesthesia techniques, and complication rates. Includes doctor notes and data visualisations.</p>
+            <p class="card-desc" data-i18n="Full outcome data including opioid consumption, pain scores, anaesthesia techniques, and complication rates. Includes doctor notes and data visualisations.">Full outcome data including opioid consumption, pain scores, anaesthesia techniques, and complication rates. Includes doctor notes and data visualisations.</p>
             <div class="card-cta">
-                Enter clinical view
+                <span data-i18n="Enter clinical view">Enter clinical view</span>
                 <svg width="14" height="14" fill="none" viewBox="0 0 24 24">
                     <path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
                 </svg>
@@ -237,12 +239,12 @@
                 </svg>
             </div>
             <div>
-                <div class="card-label">For patients</div>
-                <div class="card-title">Patient view</div>
+                <div class="card-label" data-i18n="For patients">For patients</div>
+                <div class="card-title" data-i18n="Patient view">Patient view</div>
             </div>
-            <p class="card-desc">A simplified overview of what to expect before, during, and after your procedure — presented in plain language without clinical jargon.</p>
+            <p class="card-desc" data-i18n="A simplified overview of what to expect before, during, and after your procedure — presented in plain language without clinical jargon.">A simplified overview of what to expect before, during, and after your procedure — presented in plain language without clinical jargon.</p>
             <div class="card-cta">
-                Enter patient view
+                <span data-i18n="Enter patient view">Enter patient view</span>
                 <svg width="14" height="14" fill="none" viewBox="0 0 24 24">
                     <path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
                 </svg>
@@ -252,16 +254,11 @@
     </div>
 </main>
 
-<footer>Triple-A hub &nbsp;·&nbsp; Prototype</footer>
+<footer data-i18n="Triple-A hub · Prototype">Triple-A hub · Prototype</footer>
 
 </body>
-<script>
-function toggleLang() {
-  const btn = document.getElementById('lang-toggle');
-  btn.textContent = btn.textContent === 'EN' ? 'DA' : 'EN';
-  // Here you could add logic to actually change language
-
-  // Den del her ville kræve lidt mere setup ved at have translate tekster i attributter på forskud.
-}
+<script type="module">
+    import { initI18n } from '/javascripts/i18n.js';
+    initI18n();
 </script>
 </html>

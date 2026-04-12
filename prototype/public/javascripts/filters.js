@@ -2,15 +2,20 @@ import { OPTIONS } from './state.js';
 
 // Populate a <select> element with an array of values,
 // preserving the first placeholder <option> already in the HTML.
+import { getCurrentLang } from './i18n.js';
+import { TRANSLATIONS } from './translations.js';
+
 function populateSelect(id, items) {
     const el = document.getElementById(id);
     const placeholder = el.options[0];
     el.innerHTML = '';
     el.appendChild(placeholder);
+    const lang = typeof getCurrentLang === 'function' ? getCurrentLang() : 'en';
     items.forEach(v => {
         const o = document.createElement('option');
         o.value = v;
-        o.textContent = v;
+        // Try to translate option text if available
+        o.textContent = (TRANSLATIONS[lang] && TRANSLATIONS[lang][v]) ? TRANSLATIONS[lang][v] : v;
         el.appendChild(o);
     });
 }

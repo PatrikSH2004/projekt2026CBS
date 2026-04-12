@@ -1,11 +1,19 @@
 import { state } from './state.js';
 import { getFilters } from './filters.js';
 import { renderResults } from './render.js';
+import { getCurrentLang } from './i18n.js';
+import { TRANSLATIONS } from './translations.js';
 
 // ── Validation ──
 export function showValidation() {
     document.getElementById('val-msg').classList.add('show');
     document.getElementById('val-msg-2').classList.add('show');
+    // Update validation messages if language changed after render
+    const lang = getCurrentLang ? getCurrentLang() : 'en';
+    const val1 = document.getElementById('val-msg');
+    const val2 = document.getElementById('val-msg-2');
+    if (val1 && val1.hasAttribute('data-i18n')) val1.textContent = TRANSLATIONS[lang][val1.getAttribute('data-i18n')] || val1.textContent;
+    if (val2 && val2.hasAttribute('data-i18n')) val2.textContent = TRANSLATIONS[lang][val2.getAttribute('data-i18n')] || val2.textContent;
 }
 export function hideValidation() {
     document.getElementById('val-msg').classList.remove('show');
@@ -14,10 +22,11 @@ export function hideValidation() {
 
 // ── Loading state ──
 function showLoading() {
+    const lang = getCurrentLang ? getCurrentLang() : 'en';
     document.getElementById('main').innerHTML = `
         <div class="loading">
             <div class="spinner"></div>
-            Fetching outcome data...
+            ${TRANSLATIONS[lang]['Fetching outcome data...'] || 'Fetching outcome data...'}
         </div>`;
 }
 
