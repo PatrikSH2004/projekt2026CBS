@@ -4,27 +4,40 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Guideline Comments</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300&family=Sora:wght@300;400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/stylesheets/style.css">
 </head>
 <body>
-  <div class="container">
-    <h2>Guideline Comments</h2>
-    <nav>
-      <a href="/clinical/guidelines">Back to Guidelines</a> |
-      <a href="/">Logout</a>
-    </nav>
-    <div class="comments-section">
-      <div class="comment">
-        <strong>Dr. Smith:</strong> This guideline is very helpful!
+  <header>
+    <a class="back-link" href="/clinical/guidelines">
+      <svg width="12" height="12" fill="none" viewBox="0 0 24 24">
+        <path d="M19 12H5M11 6l-6 6 6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span>Back</span>
+    </a>
+    <div class="logo">Triple-A <span>/</span> Guideline</div>
+    <button id="lang-toggle" class="lang-btn">EN</button>
+  </header>
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="sidebar-title">Navigation</div>
+      <div class="field">
+        <a href="/clinical/dashboard" class="search-btn" style="display:block; text-align:center; margin-bottom:16px;">Dashboard</a>
+        <a href="/clinical/search" class="search-btn" style="display:block; text-align:center; margin-bottom:16px;">Search</a>
+        <a href="/clinical/guidelines" class="search-btn" style="display:block; text-align:center; margin-bottom:16px;">Guidelines</a>
+        <a href="/" class="search-btn" style="display:block; text-align:center;">Logout</a>
       </div>
-      <div class="comment">
-        <strong>Dr. Lee:</strong> Please clarify the dosage section.
+    </aside>
+    <main class="main">
+      <div style="max-width:600px;margin:auto;">
+        <h2 style="text-align:center;margin-bottom:24px;">Guideline</h2>
+        <div style="background:var(--surface);border-radius:var(--radius-lg);box-shadow:var(--shadow);padding:32px 28px;">
+          <div style="font-size:1.15em;font-weight:600;">Guideline Title</div>
+          <div style="color:var(--text-2);font-size:15px;margin-top:10px;">Guideline content goes here. This is a placeholder for the actual guideline details.</div>
+        </div>
       </div>
-      <form class="comment-form">
-        <textarea placeholder="Add a comment..." rows="3" required></textarea><br>
-        <button type="submit">Post Comment</button>
-      </form>
-    </div>
+    </main>
   </div>
 </body>
 </html>

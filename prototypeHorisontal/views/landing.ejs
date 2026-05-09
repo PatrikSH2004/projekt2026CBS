@@ -3,16 +3,30 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Healthcare Prototype - Landing</title>
+  <title>Triple-A - Landing</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300&family=Sora:wght@300;400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/stylesheets/style.css">
 </head>
 <body>
-  <div class="container center">
-    <h1>Welcome to Healthcare Prototype</h1>
-    <div class="card-group">
-      <a href="/clinical/login" class="card">Clinical View</a>
-      <a href="/patient/login" class="card">Patient View</a>
-    </div>
+  <header>
+    <div class="logo">Triple-A <span>/</span> Landing</div>
+    <button id="lang-toggle" class="lang-btn">EN</button>
+  </header>
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="sidebar-title">Choose View</div>
+      <div class="field">
+        <a href="/clinical/login" class="search-btn" style="display:block; text-align:center; margin-bottom:16px;">Clinical View</a>
+        <a href="/patient/login" class="search-btn" style="display:block; text-align:center;">Patient View</a>
+      </div>
+    </aside>
+    <main class="main">
+      <div class="empty-state">
+        <h2>Welcome to Triple-A</h2>
+        <p>Select a view to continue.</p>
+      </div>
+    </main>
   </div>
 </body>
 </html>

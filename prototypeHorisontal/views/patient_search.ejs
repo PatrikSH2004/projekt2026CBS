@@ -3,23 +3,120 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Patient Search</title>
+  <title>Triple-A - Patient Search</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300&family=Sora:wght@300;400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/stylesheets/style.css">
+  <style>
+    header { background: #0f5e56; }
+  </style>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
 </head>
 <body>
-  <div class="container">
-    <h2>Patient Search</h2>
-    <nav>
-      <a href="/patient/dashboard">Dashboard</a> |
-      <a href="/">Logout</a>
-    </nav>
-    <form class="search-form">
-      <input type="text" placeholder="Search information, guidelines, etc...">
-      <button type="submit">Search</button>
-    </form>
-    <div class="search-results">
-      <!-- Results will appear here -->
-    </div>
+  <header>
+    <a class="back-link" href="/patient/dashboard">
+      <svg width="12" height="12" fill="none" viewBox="0 0 24 24">
+        <path d="M19 12H5M11 6l-6 6 6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span>Back</span>
+    </a>
+    <div class="logo">Triple-A <span>/</span> Patient Search</div>
+    <button id="lang-toggle" class="lang-btn">EN</button>
+  </header>
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="sidebar-title">Find your procedure</div>
+      <div class="mode-toggle">
+        <button class="mode-btn active" id="btn-booking" onclick="setMode('booking')">Procedure name</button>
+        <button class="mode-btn" id="btn-class" onclick="setMode('classification')">Category</button>
+      </div>
+      <div class="field">
+        <div class="field-label">Specialty <span class="badge">Optional</span></div>
+        <select id="filter-specialty" onchange="onSpecialtyChange()">
+          <option value="">All specialties</option>
+        </select>
+      </div>
+      <div class="field" id="field-booking">
+        <div class="field-label">Procedure name <span class="badge req">Required</span></div>
+        <div class="search-wrap">
+          <input type="text" id="input-booking" placeholder="Search your procedure..." autocomplete="off"
+                 oninput="onBookingInput()" onkeydown="onBookingKey(event)" onfocus="showBookingList()" />
+          <div class="autocomplete-list" id="list-booking"></div>
+        </div>
+      </div>
+      <div class="field" id="field-classification" style="display:none">
+        <div class="field-label">Category <span class="badge req">Required</span></div>
+        <div class="search-wrap">
+          <input type="text" id="input-classification" placeholder="Search category..." autocomplete="off"
+                 oninput="onClassInput()" onkeydown="onClassKey(event)" onfocus="showClassList()" />
+          <div class="autocomplete-list" id="list-class"></div>
+        </div>
+      </div>
+      <div class="validation-msg" id="val-msg">Please select a procedure before searching.</div>
+      <hr class="divider">
+      <div class="divider-label">Optional filters</div>
+      <div class="field">
+        <div class="field-label">Hospital</div>
+        <select id="filter-hospital">
+          <option value="">All hospitals</option>
+        </select>
+      </div>
+      <div class="field">
+        <div class="field-label">Anesthesia type</div>
+        <select id="filter-anesthesia">
+          <option value="">All types</option>
+        </select>
+      </div>
+      <div class="field">
+        <div class="field-label">Gender</div>
+        <select id="filter-sex">
+          <option value="">All genders</option>
+          <option value="F">Female</option>
+          <option value="M">Male</option>
+          <option value="All_Sex">All</option>
+        </select>
+      </div>
+      <div class="field">
+        <div class="field-label">Age group</div>
+        <select id="filter-age">
+          <option value="">All age groups</option>
+        </select>
+      </div>
+      <div class="field">
+        <div class="field-label">ASA class</div>
+        <select id="filter-asa">
+          <option value="">All ASA classes</option>
+        </select>
+      </div>
+      <button class="search-btn" onclick="doSearch()">Search</button>
+      <div class="validation-msg" id="val-msg-2">Please select a procedure before searching.</div>
+    </aside>
+    <main class="main" id="main">
+      <div class="empty-state">
+        <h2>No search performed yet</h2>
+        <p>Select a procedure, apply any optional filters, and press Search to view surgical outcome data.</p>
+      </div>
+    </main>
   </div>
+  <!-- JS modules -->
+  <script src="/javascripts/render.js"></script>
+  <script src="/javascripts/searchPatient.js"></script>
+  <script src="/javascripts/filters.js"></script>
+  <script src="/javascripts/autocomplete.js"></script>
+  <script src="/javascripts/i18n.js"></script>
+  <script>
+    // Attach filter/autocomplete handlers as in the vertical version
+    if (typeof setMode !== 'undefined') window.setMode = setMode;
+    if (typeof onSpecialtyChange !== 'undefined') window.onSpecialtyChange = onSpecialtyChange;
+    if (typeof onBookingInput !== 'undefined') window.onBookingInput = onBookingInput;
+    if (typeof onBookingKey !== 'undefined') window.onBookingKey = onBookingKey;
+    if (typeof showBookingList !== 'undefined') window.showBookingList = showBookingList;
+    if (typeof onClassInput !== 'undefined') window.onClassInput = onClassInput;
+    if (typeof onClassKey !== 'undefined') window.onClassKey = onClassKey;
+    if (typeof showClassList !== 'undefined') window.showClassList = showClassList;
+    if (typeof initFilters === 'function') initFilters();
+    if (typeof initAutocompleteClickaway === 'function') initAutocompleteClickaway();
+    if (typeof initI18n === 'function') initI18n();
+  </script>
 </body>
 </html>
