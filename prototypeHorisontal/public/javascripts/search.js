@@ -117,6 +117,41 @@ window.doSearch = function() {
                     <div style="padding:16px 18px 18px;border-top:1px solid var(--border);background:var(--bg)"><div style="font-family:var(--mono);font-size:9px;color:var(--text-3);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:10px">Chart</div><div style="position:relative;height:344px"><canvas id="chart-analgesics"></canvas></div></div>
                 </div>
             </div>
+            <div class="category-card full-width" id="comments-panel" style="margin-top:4px">
+                <div class="card-header">
+                    <div class="card-icon" style="background:#f0f0f8">
+                        <svg width="14" height="14" fill="none" viewBox="0 0 24 24"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z" stroke="#4338ca" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    </div>
+                    <div class="card-title">Doctor notes</div>
+                    <span id="comment-count" style="margin-left:auto;font-family:var(--mono);font-size:11px;color:var(--text-3)"></span>
+                </div>
+                <div id="comment-list" style="max-height:340px;overflow-y:auto;padding:0">
+                    <div style="padding:24px;text-align:center;font-size:12px;color:var(--text-3);font-family:var(--mono)">No notes yet for this search.</div>
+                </div>
+                <div style="padding:16px 18px;border-top:1px solid var(--border);background:var(--bg)">
+                    <div style="font-family:var(--mono);font-size:9px;color:var(--text-3);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:10px">Add a note</div>
+                    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px">
+                        <input type="text" id="comment-name" placeholder="Your name"
+                            style="padding:8px 10px;border:1px solid var(--border);border-radius:var(--radius);background:var(--surface);font-family:var(--sans);font-size:13px;color:var(--text);outline:none;transition:border-color 0.15s"
+                            onfocus="this.style.borderColor='var(--accent-2)'"
+                            onblur="this.style.borderColor='var(--border)'" />
+                        <div></div>
+                    </div>
+                    <textarea id="comment-text" rows="3" placeholder="Write your clinical note here..."
+                        style="width:100%;padding:8px 10px;border:1px solid var(--border);border-radius:var(--radius);background:var(--surface);font-family:var(--sans);font-size:13px;color:var(--text);resize:vertical;outline:none;transition:border-color 0.15s;line-height:1.5"
+                        onfocus="this.style.borderColor='var(--accent-2)'"
+                        onblur="this.style.borderColor='var(--border)'"></textarea>
+                    <div style="display:flex;align-items:center;justify-content:space-between;margin-top:10px">
+                        <span id="comment-error" style="font-size:11px;color:#b45309;font-family:var(--mono);display:none"></span>
+                        <button onclick="alert('Comment submission is a demo only.')"
+                            style="margin-left:auto;padding:8px 18px;background:var(--accent);color:white;border:none;border-radius:var(--radius);font-family:var(--sans);font-size:12px;font-weight:500;cursor:pointer;letter-spacing:0.02em;transition:background 0.15s"
+                            onmouseover="this.style.background='#153d59'"
+                            onmouseout="this.style.background='var(--accent)'">
+                            Post note
+                        </button>
+                    </div>
+                </div>
+            </div>
         `;
         setTimeout(() => {
                 renderPctChart('chart-anaesthesia', ['General anaesthesia', 'Peripheral nerve block', 'Epidural', 'Spinal'], [io.general_anesthesia_pct, io.peripheral_nerve_block_pct, io.epidural_pct, io.spinal_pct]);
